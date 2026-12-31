@@ -212,7 +212,10 @@ fun DndScreen(vm: MainViewModel, onBack: () -> Unit) {
 @Composable
 private fun SelectDot(selected: Boolean) {
     Box(
-        Modifier.size(22.dp).clip(CircleShape).background(if (selected) Ab.Beep else Ab.Surface3),
+        Modifier.size(22.dp).clip(CircleShape).then(
+            if (selected) Modifier.background(Ab.Beep)
+            else Modifier.background(Ab.Surface3)
+        ),
         contentAlignment = Alignment.Center,
     ) {
         if (selected) Icon(Icons.Rounded.Check, null, tint = Ab.Ink, modifier = Modifier.size(14.dp))
